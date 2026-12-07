@@ -69,7 +69,7 @@ const earlier = experience.filter((e) => !e.featured && e.highlights.length === 
       <ul class="cv-plain">
         {publications.map((p) => (
           <li>
-            <a href={p.links[0].href}>{p.title}</a>. <em>{p.venue}</em>, {p.year}.
+            {p.links[0] ? <a href={p.links[0].href}>{p.title}</a> : p.title}. <em>{p.venue}</em>, {p.year}.
           </li>
         ))}
       </ul>

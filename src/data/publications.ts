@@ -5,11 +5,26 @@ export interface Publication {
   summary: string;
   /** Add only after checking the author list against the paper itself. */
   authors?: string;
+  /** May be empty when no public copy has been verified. */
   links: { label: string; href: string }[];
 }
 
 /** Only entries verified against the published paper belong here. */
 export const publications: Publication[] = [
+  {
+    title: 'Game Theoretic Models and Behavioral Study for Cybersecurity',
+    venue: 'Ph.D. dissertation, University of California, Davis',
+    year: 2019,
+    summary: 'Doctoral dissertation: game-theoretic models of attackers, insiders, and defenders, and a study of attacker behavior.',
+    links: [],
+  },
+  {
+    title: 'A Signaling Game Model for Moving Target Defense',
+    venue: 'IEEE INFOCOM',
+    year: 2017,
+    summary: 'A Bayesian Stackelberg model of moving target defense, and the conditions under which signaling helps the defender.',
+    links: [{ label: 'Paper (PDF)', href: 'https://www.cs.tulane.edu/~zzheng3/publication/MTDSignal.pdf' }],
+  },
   {
     title: 'A Stackelberg Game and Markov Modeling of Moving Target Defense',
     venue: 'GameSec',

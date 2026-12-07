@@ -58,7 +58,7 @@ export const experience: Experience[] = [
     roles: [{ title: 'Research Assistant', start: 'Sep 2013', end: 'Mar 2019' }],
     highlights: ['Research in networking, security, game theory, and related computational methods.'],
     more: [
-      'Dissertation: Game Theoretic Models and Behavior Study for Cybersecurity.',
+      'Dissertation: Game Theoretic Models and Behavioral Study for Cybersecurity.',
       'Modeled a three-player security game among insiders, attackers, and defenders.',
       'Introduced persuasion and signaling strategies to moving target defense.',
       'Studied bounded rationality and strategic behavior of attackers: instance-based learning models of rationality levels, data collected through Amazon Mechanical Turk, and a neural network to predict attacker behavior.',
