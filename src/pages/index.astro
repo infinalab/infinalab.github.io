@@ -38,6 +38,12 @@ const jsonLd = {
         I'm <strong>{site.name}</strong>, a Senior Data Engineer at Roku with a Ph.D. from UC Davis. My work spans reliable
         data pipelines, customer value modeling, and production machine learning. Before Roku, I worked on applied research
         and customer intelligence at JD.com.
+        {site.citations.count && (
+          <>
+            {' '}My research has been cited {site.citations.count} times
+            (<ExtLink href={site.links.scholar}>Google Scholar</ExtLink>, as of {site.citations.asOf}).
+          </>
+        )}
       </p>
       <p class="hero-sub">Based in the San Francisco Bay Area. I also build interactive tools for learning and exploration.</p>
       <p class="actions">

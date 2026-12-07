@@ -17,6 +17,8 @@ export const site = {
   headshot: '',
   /** Path under public/ of a reviewed PDF, e.g. '/xiaotao-feng-cv.pdf'. Leave empty to offer Print / Save as PDF instead. */
   cvPdf: '/xiaotao-feng-cv.pdf',
+  /** Google Scholar citation count, stated by hand with its date. Set `count` to '' to hide the sentence. */
+  citations: { count: '2,700+', asOf: 'December 2026' },
   links: {
     linkedin: 'https://www.linkedin.com/in/xtfeng/',
     github: 'https://github.com/infinalab',
