@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import clv from '@/assets/projects/clv-observatory.png';
 import deu from '@/assets/projects/data-engineering-universe.png';
 import ocean from '@/assets/projects/ocean-explorer.png';
+import yourMove from '@/assets/projects/your-move.png';
 
 export interface Project {
   id: string;
@@ -50,6 +51,21 @@ export const projects: Project[] = [
     image: deu,
     imageAlt:
       'Data Engineering Universe, Spark Execution Laboratory: a SQL query, its stage graph, and a simulated cluster of executors running tasks.',
+    group: 'work',
+  },
+  {
+    id: 'game-theory',
+    title: 'Your Move — Game Theory, Played',
+    eyebrow: 'Game theory · Interactive learning',
+    summary:
+      'Six interactive experiments in cooperation, competition, and strategic thinking. Make a choice, change the rules, and see what happens.',
+    note: 'A general guide in English and Chinese, drawing on my doctoral research in game theory. All payoffs are illustrative.',
+    points: ['Equilibria and best responses', 'Credible threats and repeated play', 'Auctions and a 2×2 sandbox'],
+    url: 'https://infinalab.github.io/game-theory/',
+    cta: 'Play Your Move',
+    image: yourMove,
+    imageAlt:
+      'Your Move, first experiment: a two-by-two payoff matrix with one cell highlighted after both players’ choices are revealed.',
     group: 'work',
   },
   {

@@ -3,7 +3,7 @@
 Personal homepage of Xiaotao Feng: work, experience, research, CV and writing.
 Static site built with [Astro](https://astro.build/), deployed to GitHub Pages at <https://infinalab.github.io/>.
 
-The three project sites (`/clv/`, `/data-engineer/`, `/ocean-explorer/`) are separate repositories.
+The four project sites (`/clv/`, `/data-engineer/`, `/game-theory/`, `/ocean-explorer/`) are separate repositories.
 This site only links to them and defines no routes with those names.
 
 ## Run locally
