@@ -16,7 +16,9 @@ export const publications: Publication[] = [
     venue: 'Ph.D. dissertation, University of California, Davis',
     year: 2019,
     summary: 'Doctoral dissertation: game-theoretic models of attackers, insiders, and defenders, and a study of attacker behavior.',
-    links: [],
+    links: [
+      { label: 'Full text (PDF)', href: 'https://infinalab.github.io/dissertation_XiaotaoFeng.pdf' },
+    ],
   },
   {
     title: 'A Signaling Game Model for Moving Target Defense',
