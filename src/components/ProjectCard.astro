@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '@/data/projects';
+import ExtLink from './ExtLink.astro';
+interface Props { project: Project; flip?: boolean; eager?: boolean; light?: boolean }
+const { project: p, flip = false, eager = false, light = false } = Astro.props;
+---
+<article class:list={['project', { flip, light }]} id={p.id}>
+  <div class="shot">
+    <Image
+      src={p.image}
+      alt={p.imageAlt}
+      widths={[480, 800, 1200, 1600]}
+      sizes="(max-width: 860px) 100vw, 640px"
+      loading={eager ? 'eager' : 'lazy'}
+      quality={82}
+    />
+  </div>
+  <div class="project-text">
+    <p class="eyebrow">{p.eyebrow}</p>
+    <h3>{p.title}</h3>
+    <p class="summary">{p.summary}</p>
+    {p.points.length > 0 && (
+      <ul class="points">
+        {p.points.map((x) => <li>{x}</li>)}
+      </ul>
+    )}
+    {p.note && <p class="note">{p.note}</p>}
+    <p class="actions">
+      <ExtLink href={p.url} class="btn primary">{p.cta}</ExtLink>
+      {p.source && <ExtLink href={p.source} class="text-link">Source code</ExtLink>}
+    </p>
+  </div>
+</article>

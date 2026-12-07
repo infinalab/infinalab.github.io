@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostList from '@/components/PostList.astro';
+import { getPosts, tagSlug, type Post } from '@/lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag: decodeURIComponent(tagSlug(tag)) },
+    props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+  }));
+}
+const { tag, posts } = Astro.props as { tag: string; posts: Post[] };
+---
+<BaseLayout title={`Writing on ${tag}`} description={`Posts tagged ${tag}.`}>
+  <div class="wrap narrow blog-index">
+    <p class="back"><a href="/blog/">← All writing</a></p>
+    <header class="page-head">
+      <h1>{tag}</h1>
+      <p>{posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>
+    </header>
+    <PostList posts={posts} />
+  </div>
+</BaseLayout>

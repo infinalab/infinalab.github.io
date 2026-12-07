@@ -1,0 +1,27 @@
+---
+import type { Experience } from '@/data/experience';
+interface Props { item: Experience; full?: boolean }
+const { item, full = false } = Astro.props;
+const bullets = full ? [...item.highlights, ...(item.more ?? [])] : item.highlights;
+---
+<article class="xp">
+  <div class="xp-head">
+    <h3>{item.org}</h3>
+    <p class="xp-loc">{item.location}</p>
+  </div>
+  <div class="xp-body">
+    <ul class="roles">
+      {item.roles.map((r) => (
+        <li>
+          <span class="role">{r.title}</span>
+          <span class="dates">{r.start} – {r.end}</span>
+        </li>
+      ))}
+    </ul>
+    {bullets.length > 0 && (
+      <ul class="bullets">
+        {bullets.map((b) => <li>{b}</li>)}
+      </ul>
+    )}
+  </div>
+</article>

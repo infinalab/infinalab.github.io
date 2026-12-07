@@ -1,0 +1,20 @@
+---
+import { site } from '@/data/site';
+import ExtLink from './ExtLink.astro';
+interface Props { showRss?: boolean }
+const { showRss = false } = Astro.props;
+---
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>
+      © {new Date().getFullYear()} {site.name}
+    </p>
+    <ul>
+      <li><ExtLink href={site.links.linkedin}>LinkedIn</ExtLink></li>
+      <li><ExtLink href={site.links.github}>GitHub</ExtLink></li>
+      <li><ExtLink href={site.links.scholar}>Google Scholar</ExtLink></li>
+      {site.email && <li>{site.email}</li>}
+      {showRss && <li><a href="/rss.xml">RSS</a></li>}
+    </ul>
+  </div>
+</footer>

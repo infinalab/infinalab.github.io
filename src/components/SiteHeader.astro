@@ -1,0 +1,50 @@
+---
+import { nav, site } from '@/data/site';
+const path = Astro.url.pathname;
+const current = (href: string) => !href.includes('#') && path.startsWith(href);
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <span class="mark" aria-hidden="true">{site.monogram}</span>
+      <span class="brand-name">{site.name}</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span>Menu</span>
+    </button>
+    <nav id="site-nav" aria-label="Primary">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <button class="theme-btn" type="button" aria-label="Switch between light and dark theme" hidden>
+        <span aria-hidden="true" class="theme-icon"></span>
+      </button>
+    </nav>
+  </div>
+</header>
+<script is:inline>
+  (() => {
+    const btn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('site-nav');
+    const close = () => { btn.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); };
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('open', open);
+    });
+    nav.addEventListener('click', (e) => e.target.closest('a') && close());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { close(); btn.focus(); }
+    });
+    const theme = document.querySelector('.theme-btn');
+    theme.hidden = false;
+    theme.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+    });
+  })();
+</script>

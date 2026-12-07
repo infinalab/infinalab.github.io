@@ -1,0 +1,23 @@
+---
+import { formatDate, readingTime, tagSlug, type Post } from '@/lib/blog';
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+---
+<ol class="post-list">
+  {posts.map((p) => (
+    <li>
+      <p class="post-meta">
+        <time datetime={p.data.publishedAt.toISOString()}>{formatDate(p.data.publishedAt)}</time>
+        {' '}<span aria-hidden="true">·</span> {readingTime(p.body ?? '')} min read
+        {p.data.draft && <span class="draft-flag">Draft (dev only)</span>}
+      </p>
+      <h2 lang={p.data.language === 'zh' ? 'zh-Hans' : undefined}><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
+      <p class="post-desc" lang={p.data.language === 'zh' ? 'zh-Hans' : undefined}>{p.data.description}</p>
+      {p.data.tags.length > 0 && (
+        <ul class="tags">
+          {p.data.tags.map((t) => <li><a href={`/blog/tag/${tagSlug(t)}/`}>{t}</a></li>)}
+        </ul>
+      )}
+    </li>
+  ))}
+</ol>

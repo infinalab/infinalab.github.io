@@ -1,0 +1,6 @@
+---
+/** External link: opens in a new tab, marked visually and for screen readers. */
+interface Props { href: string; class?: string }
+const { href, class: cls } = Astro.props;
+---
+<a href={href} class={cls} target="_blank" rel="noopener noreferrer"><slot /><span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> (opens in a new tab)</span></a>

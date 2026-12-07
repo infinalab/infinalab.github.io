@@ -1,0 +1,96 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ExperienceEntry from '@/components/ExperienceEntry.astro';
+import { site } from '@/data/site';
+import { experience, education, focus, languages } from '@/data/experience';
+import { publications } from '@/data/publications';
+const main = experience.filter((e) => e.featured || e.highlights.length > 0);
+const earlier = experience.filter((e) => !e.featured && e.highlights.length === 0);
+---
+<BaseLayout title="CV" description={`Curriculum vitae of ${site.name}: Senior Data Engineer at Roku, previously Senior Research Scientist at JD.com, Ph.D. from UC Davis.`}>
+  <div class="wrap cv">
+    <header class="cv-head">
+      <div>
+        <h1>{site.name}</h1>
+        <p class="cv-role">{site.role}</p>
+        <p class="cv-contact">
+          <span>{site.location}</span>
+          <a href={site.links.linkedin}>linkedin.com/in/xtfeng</a>
+          <a href={site.links.github}>GitHub</a>
+          <a href={site.url}>Website</a>
+          {site.email && <span>{site.email}</span>}
+        </p>
+      </div>
+      <p class="cv-actions no-print">
+        {site.cvPdf
+          ? <a class="btn primary" href={site.cvPdf} download>Download CV (PDF)</a>
+          : <button class="btn primary js-only" type="button" id="print-cv">Print / Save as PDF</button>}
+        {site.cvPdf && <button class="btn js-only" type="button" id="print-cv">Print</button>}
+      </p>
+    </header>
+
+    <section aria-labelledby="cv-profile">
+      <h2 id="cv-profile">Profile</h2>
+      <p>
+        Senior Data Engineer at Roku with a Ph.D. in Electrical and Computer Engineering from UC Davis. I build and operate data pipelines and production machine
+        learning systems, with a background in applied research on customer value modeling, game theory, and network security.
+      </p>
+    </section>
+
+    <section aria-labelledby="cv-xp">
+      <h2 id="cv-xp">Experience</h2>
+      {main.map((e) => <ExperienceEntry item={e} full />)}
+      {earlier.length > 0 && (
+        <div class="earlier no-print">
+          <h3 class="eyebrow">Earlier experience</h3>
+          <ul>
+            {earlier.map((e) => (
+              <li><span><strong>{e.roles[0].title}</strong>, {e.org}, {e.location}</span> <span class="dates">{e.roles[0].start} – {e.roles[0].end}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+
+    <section aria-labelledby="cv-edu">
+      <h2 id="cv-edu">Education</h2>
+      <ul class="cv-plain">
+        {education.map((e) => (
+          <li class="edu-row">
+            <span><strong>{e.degree}{e.field && ` in ${e.field}`}</strong>, {e.school}{e.note && <span class="edu-note"> · {e.note}</span>}</span>
+            {e.dates && <span class="dates">{e.dates}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="cv-research">
+      <h2 id="cv-research">Selected Research</h2>
+      <ul class="cv-plain">
+        {publications.map((p) => (
+          <li>
+            <a href={p.links[0].href}>{p.title}</a>. <em>{p.venue}</em>, {p.year}.
+          </li>
+        ))}
+      </ul>
+      <p class="cv-note">Full list: <a href={site.links.scholar}>Google Scholar</a></p>
+    </section>
+
+    <section aria-labelledby="cv-focus">
+      <h2 id="cv-focus">Technical Focus</h2>
+      <dl class="cv-focus">
+        {focus.map((f) => <div><dt>{f.area}</dt><dd>{f.items}</dd></div>)}
+      </dl>
+    </section>
+
+    <section aria-labelledby="cv-lang">
+      <h2 id="cv-lang">Languages</h2>
+      <ul class="cv-plain">
+        {languages.map((l) => <li><strong>{l.name}</strong>: {l.level}</li>)}
+      </ul>
+    </section>
+  </div>
+  <script is:inline>
+    document.getElementById('print-cv')?.addEventListener('click', () => window.print());
+  </script>
+</BaseLayout>

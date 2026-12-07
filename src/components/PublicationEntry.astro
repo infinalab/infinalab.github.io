@@ -1,0 +1,15 @@
+---
+import type { Publication } from '@/data/publications';
+import ExtLink from './ExtLink.astro';
+interface Props { item: Publication }
+const { item } = Astro.props;
+---
+<li class="pub">
+  <p class="pub-meta">{item.venue}, {item.year}</p>
+  <h3>{item.title}</h3>
+  {item.authors && <p class="pub-authors">{item.authors}</p>}
+  <p class="pub-summary">{item.summary}</p>
+  <p class="pub-links">
+    {item.links.map((l) => <ExtLink href={l.href} class="text-link">{l.label}</ExtLink>)}
+  </p>
+</li>

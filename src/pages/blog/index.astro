@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostList from '@/components/PostList.astro';
+import { getPosts, tagSlug } from '@/lib/blog';
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const hasPublic = posts.some((p) => !p.data.draft);
+---
+<BaseLayout title="Writing" description="Notes on data systems, machine learning, and the process of building.">
+  <div class="wrap narrow blog-index">
+    <header class="page-head">
+      <h1>Writing</h1>
+      <p>Notes on data systems, machine learning, and the process of building.</p>
+    </header>
+    {posts.length === 0 ? (
+      <div class="empty-state">
+        <p>Essays will appear here as I write them.</p>
+        <p>In the meantime, the <a href="/#work">projects</a> are the best place to see how I think about data systems.</p>
+      </div>
+    ) : (
+      <>
+        {tags.length > 1 && (
+          <nav aria-label="Topics">
+            <ul class="tags filter">
+              {tags.map((t) => <li><a href={`/blog/tag/${tagSlug(t)}/`}>{t}</a></li>)}
+            </ul>
+          </nav>
+        )}
+        <PostList posts={posts} />
+        {hasPublic && <p class="feed"><a class="text-link" href="/rss.xml">RSS feed</a></p>}
+      </>
+    )}
+  </div>
+</BaseLayout>

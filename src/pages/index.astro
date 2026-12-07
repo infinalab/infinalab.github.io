@@ -1,0 +1,143 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ExtLink from '@/components/ExtLink.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import ExperienceEntry from '@/components/ExperienceEntry.astro';
+import PublicationEntry from '@/components/PublicationEntry.astro';
+import PostList from '@/components/PostList.astro';
+import { site } from '@/data/site';
+import { projects } from '@/data/projects';
+import { experience, education, focus } from '@/data/experience';
+import { publications } from '@/data/publications';
+import { getPosts } from '@/lib/blog';
+
+const work = projects.filter((p) => p.group === 'work');
+const curiosity = projects.filter((p) => p.group === 'curiosity');
+const posts = (await getPosts()).slice(0, 3);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: 'Tony Feng',
+  url: site.url,
+  jobTitle: 'Senior Data Engineer',
+  worksFor: { '@type': 'Organization', name: 'Roku' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'University of California, Davis' },
+    { '@type': 'CollegeOrUniversity', name: 'Peking University' },
+  ],
+  sameAs: Object.values(site.links),
+};
+---
+<BaseLayout jsonLd={jsonLd}>
+  <section class="hero wrap">
+    <div class="hero-main">
+      <p class="eyebrow">{site.role}</p>
+      <h1>{site.headline}</h1>
+      <p class="lede">
+        I'm <strong>{site.name}</strong>, a Senior Data Engineer at Roku with a Ph.D. from UC Davis. My work spans reliable
+        data pipelines, customer value modeling, and production machine learning. Before Roku, I worked on applied research
+        and customer intelligence at JD.com.
+      </p>
+      <p class="hero-sub">Based in the San Francisco Bay Area. I also build interactive tools for learning and exploration.</p>
+      <p class="actions">
+        <a class="btn primary" href="#work">Explore my work <span aria-hidden="true">→</span></a>
+        <a class="btn" href="/cv/">View CV</a>
+      </p>
+      <ul class="inline-links">
+        <li><ExtLink href={site.links.linkedin}>LinkedIn</ExtLink></li>
+        <li><ExtLink href={site.links.github}>GitHub</ExtLink></li>
+        <li><ExtLink href={site.links.scholar}>Google Scholar</ExtLink></li>
+      </ul>
+    </div>
+    <dl class="glance" aria-label="At a glance">
+      <div><dt>Now</dt><dd>Senior Data Engineer, Roku<span>Revenue analytics pipelines and ML data pipelines</span></dd></div>
+      <div><dt>Before</dt><dd>Senior Research Scientist, JD.com<span>Led customer lifetime value modeling at about 500-million-customer scale</span></dd></div>
+      <div><dt>Research</dt><dd>Ph.D. in Electrical and Computer Engineering, UC Davis<span>Networking, security, and game-theoretic modeling</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="section wrap" id="work" aria-labelledby="work-h">
+    <header class="section-head">
+      <h2 id="work-h">Selected Work</h2>
+      <p>Two independent projects that make the systems I work on something you can open and operate.</p>
+    </header>
+    <div class="projects">
+      {work.map((p, i) => <ProjectCard project={p} flip={i % 2 === 1} eager={i === 0} />)}
+    </div>
+  </section>
+
+  <section class="section wrap" id="experience" aria-labelledby="xp-h">
+    <header class="section-head">
+      <h2 id="xp-h">Experience</h2>
+      <p>From research to production data and machine learning systems.</p>
+    </header>
+    <div class="xp-list">
+      {experience.filter((e) => e.featured).map((e) => <ExperienceEntry item={e} />)}
+    </div>
+    <div class="xp-foot">
+      <dl class="focus">
+        {focus.map((f) => <div><dt>{f.area}</dt><dd>{f.items}</dd></div>)}
+      </dl>
+      <div class="edu">
+        <h3 class="eyebrow">Education</h3>
+        <ul>
+          {education.filter((e) => e.featured).map((e) => <li><strong>{e.degree}{e.field && ` in ${e.field}`}</strong><span class="block">{e.school}</span></li>)}
+        </ul>
+        <p><a class="text-link" href="/cv/">Full CV <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="research" aria-labelledby="research-h">
+    <header class="section-head">
+      <h2 id="research-h">Research</h2>
+      <p>
+        My doctoral research covered networking, security, and game-theoretic modeling: how attackers and defenders
+        behave when each adapts to the other, and how to reason about systems under uncertainty.
+      </p>
+    </header>
+    <ol class="pubs">
+      {publications.map((p) => <PublicationEntry item={p} />)}
+    </ol>
+    <p class="section-cta"><ExtLink href={site.links.scholar} class="btn">View Google Scholar</ExtLink></p>
+  </section>
+
+  <section class="section curiosity" id="curiosity" aria-labelledby="curiosity-h">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="curiosity-h">Built for Curiosity</h2>
+      </header>
+      {curiosity.map((p) => <ProjectCard project={p} light />)}
+    </div>
+  </section>
+
+  <section class="section wrap" id="writing" aria-labelledby="writing-h">
+    <header class="section-head">
+      <h2 id="writing-h">Writing</h2>
+      <p>Notes on data systems, machine learning, and the process of building.</p>
+    </header>
+    {posts.length > 0 ? <PostList posts={posts} /> : <p class="empty">Essays will appear here as I write them.</p>}
+    <p class="section-cta"><a class="text-link" href="/blog/">{posts.length > 0 ? 'All writing' : 'Go to the writing page'} <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section class="section wrap about" id="about" aria-labelledby="about-h">
+    <div>
+      <h2 id="about-h">About</h2>
+      <p>
+        My background spans research and production engineering. I enjoy working through a problem from its assumptions
+        and data to a system people can rely on. Outside work, I build interactive experiments—sometimes to understand a
+        technical idea, sometimes to explore the ocean with my son.
+      </p>
+    </div>
+    <div class="contact" id="contact">
+      <h2>Let's connect.</h2>
+      <ul class="contact-links">
+        <li><ExtLink href={site.links.linkedin}>LinkedIn</ExtLink></li>
+        <li><ExtLink href={site.links.github}>GitHub</ExtLink></li>
+        <li><ExtLink href={site.links.scholar}>Google Scholar</ExtLink></li>
+        {site.email && <li class="plain">{site.email}</li>}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
