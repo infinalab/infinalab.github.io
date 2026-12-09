@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import clv from '@/assets/projects/clv-observatory.png';
 import deu from '@/assets/projects/data-engineering-universe.png';
 import ocean from '@/assets/projects/ocean-explorer.png';
+import gradients from '@/assets/projects/from-data-to-gradients.png';
 import yourMove from '@/assets/projects/your-move.png';
 
 export interface Project {
@@ -51,6 +52,21 @@ export const projects: Project[] = [
     image: deu,
     imageAlt:
       'Data Engineering Universe, Spark Execution Laboratory: a SQL query, its stage graph, and a simulated cluster of executors running tasks.',
+    group: 'work',
+  },
+  {
+    id: 'ai-infra',
+    title: 'From Data to Gradients',
+    eyebrow: 'AI infrastructure · Interactive learning',
+    summary:
+      'An interactive guide to pretraining data pipelines, training platforms, and distributed GPU systems. Trace a sample, inspect a training step, and diagnose what slows it down.',
+    note: 'Browser-based teaching simulations in English and Chinese, built around a fictional training run. Every number is a model prediction, not a benchmark.',
+    points: ['Pretraining data pipelines', 'Training platforms and checkpoints', 'Distributed GPU training'],
+    url: 'https://infinalab.github.io/ai-infra/',
+    cta: 'Open the lab',
+    image: gradients,
+    imageAlt:
+      'From Data to Gradients, system map: a control plane spanning eight stages from raw sources to checkpoints, with the distributed training runtime beneath the training stages.',
     group: 'work',
   },
   {
